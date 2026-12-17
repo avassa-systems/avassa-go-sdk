@@ -144,6 +144,8 @@ type Sbox_cipher_key_curve string
 
 type Image_image_state string
 
+type Cfgmap_file_name string
+
 type App_application_summary_oper_status string
 
 type App_application_oper_status string
@@ -852,7 +854,7 @@ type AppSvcsCfg struct {
 	SharePidNamespace *bool                      `json:"share-pid-namespace,omitempty"`
 	Volumes           []AppSvcsVolumesCfg        `json:"volumes,omitempty"`
 	Placement         *AppSvcsPlacementCfg       `json:"placement,omitempty"`
-	Replicas          *string                    `json:"replicas,omitempty"`
+	Replicas          *UnionString               `json:"replicas,omitempty"`
 	Mode              *string                    `json:"mode,omitempty"`
 	DelayedShutdown   *AppSvcsDelayedShutdownCfg `json:"delayed-shutdown,omitempty"`
 	Name              Ava_name                   `json:"name"`
@@ -879,7 +881,7 @@ type AppSvcsCntrsCfg struct {
 	Entrypoint             []Ava_variable_expression                     `json:"entrypoint,omitempty"`
 	Cmd                    []Ava_variable_expression                     `json:"cmd,omitempty"`
 	NoBuiltinInit          *bool                                         `json:"no-builtin-init,omitempty"`
-	User                   *string                                       `json:"user,omitempty"`
+	User                   *UnionString                                  `json:"user,omitempty"`
 	CntrLayerSize          *Ava_size                                     `json:"container-layer-size,omitempty"`
 	Env                    map[Ava_variable_name]Ava_variable_expression `json:"env,omitempty"`
 	Approle                *string                                       `json:"approle,omitempty"`
@@ -955,12 +957,12 @@ type AppSvcsCntrsMountsCfg struct {
 }
 
 type AppSvcsCntrsMountsFilesCfg struct {
-	Name      string                   `json:"name"`
+	Name      Cfgmap_file_name         `json:"name"`
 	MountPath *Ava_variable_expression `json:"mount-path,omitempty"`
 }
 
 type AppSvcsCntrsMountsFilesState struct {
-	Name      string                   `json:"name"`
+	Name      Cfgmap_file_name         `json:"name"`
 	MountPath *Ava_variable_expression `json:"mount-path,omitempty"`
 }
 
@@ -1200,7 +1202,7 @@ type AppSvcsCntrsState struct {
 	Entrypoint             []Ava_variable_expression                     `json:"entrypoint,omitempty"`
 	Cmd                    []Ava_variable_expression                     `json:"cmd,omitempty"`
 	NoBuiltinInit          *bool                                         `json:"no-builtin-init,omitempty"`
-	User                   *string                                       `json:"user,omitempty"`
+	User                   *UnionString                                  `json:"user,omitempty"`
 	CntrLayerSize          *Ava_size                                     `json:"container-layer-size,omitempty"`
 	Env                    map[Ava_variable_name]Ava_variable_expression `json:"env,omitempty"`
 	Approle                *string                                       `json:"approle,omitempty"`
@@ -1222,12 +1224,12 @@ type AppSvcsCntrsUserNamespaceState struct {
 
 type AppSvcsDelayedShutdownCfg struct {
 	Timeout              *Ava_duration `json:"timeout,omitempty"`
-	MaxNumberOfInstances *string       `json:"max-number-of-instances,omitempty"`
+	MaxNumberOfInstances *UnionString  `json:"max-number-of-instances,omitempty"`
 }
 
 type AppSvcsDelayedShutdownState struct {
 	Timeout              *Ava_duration `json:"timeout,omitempty"`
-	MaxNumberOfInstances *string       `json:"max-number-of-instances,omitempty"`
+	MaxNumberOfInstances *UnionString  `json:"max-number-of-instances,omitempty"`
 }
 
 type AppSvcsInitCntrsCfg struct {
@@ -1248,7 +1250,7 @@ type AppSvcsInitCntrsCfg struct {
 	Entrypoint             []Ava_variable_expression                     `json:"entrypoint,omitempty"`
 	Cmd                    []Ava_variable_expression                     `json:"cmd,omitempty"`
 	NoBuiltinInit          *bool                                         `json:"no-builtin-init,omitempty"`
-	User                   *string                                       `json:"user,omitempty"`
+	User                   *UnionString                                  `json:"user,omitempty"`
 	CntrLayerSize          *Ava_size                                     `json:"container-layer-size,omitempty"`
 	Env                    map[Ava_variable_name]Ava_variable_expression `json:"env,omitempty"`
 	Approle                *string                                       `json:"approle,omitempty"`
@@ -1322,12 +1324,12 @@ type AppSvcsInitCntrsMountsCfg struct {
 }
 
 type AppSvcsInitCntrsMountsFilesCfg struct {
-	Name      string                   `json:"name"`
+	Name      Cfgmap_file_name         `json:"name"`
 	MountPath *Ava_variable_expression `json:"mount-path,omitempty"`
 }
 
 type AppSvcsInitCntrsMountsFilesState struct {
-	Name      string                   `json:"name"`
+	Name      Cfgmap_file_name         `json:"name"`
 	MountPath *Ava_variable_expression `json:"mount-path,omitempty"`
 }
 
@@ -1383,7 +1385,7 @@ type AppSvcsInitCntrsState struct {
 	Entrypoint             []Ava_variable_expression                     `json:"entrypoint,omitempty"`
 	Cmd                    []Ava_variable_expression                     `json:"cmd,omitempty"`
 	NoBuiltinInit          *bool                                         `json:"no-builtin-init,omitempty"`
-	User                   *string                                       `json:"user,omitempty"`
+	User                   *UnionString                                  `json:"user,omitempty"`
 	CntrLayerSize          *Ava_size                                     `json:"container-layer-size,omitempty"`
 	Env                    map[Ava_variable_name]Ava_variable_expression `json:"env,omitempty"`
 	Approle                *string                                       `json:"approle,omitempty"`
@@ -1627,7 +1629,7 @@ type AppSvcsState struct {
 	SharePidNamespace *bool                        `json:"share-pid-namespace,omitempty"`
 	Volumes           []AppSvcsVolumesState        `json:"volumes,omitempty"`
 	Placement         *AppSvcsPlacementState       `json:"placement,omitempty"`
-	Replicas          *string                      `json:"replicas,omitempty"`
+	Replicas          *UnionString                 `json:"replicas,omitempty"`
 	Mode              *string                      `json:"mode,omitempty"`
 	DelayedShutdown   *AppSvcsDelayedShutdownState `json:"delayed-shutdown,omitempty"`
 	Name              Ava_name                     `json:"name"`
@@ -1748,12 +1750,12 @@ type AppSvcsVmMountsCfg struct {
 }
 
 type AppSvcsVmMountsFilesCfg struct {
-	Name      string                   `json:"name"`
+	Name      Cfgmap_file_name         `json:"name"`
 	MountPath *Ava_variable_expression `json:"mount-path,omitempty"`
 }
 
 type AppSvcsVmMountsFilesState struct {
-	Name      string                   `json:"name"`
+	Name      Cfgmap_file_name         `json:"name"`
 	MountPath *Ava_variable_expression `json:"mount-path,omitempty"`
 }
 
@@ -1968,7 +1970,7 @@ type AppSvcsVolumesCfgMapCfg struct {
 
 type AppSvcsVolumesCfgMapItemsCfg struct {
 	Data          *Ava_variable_expression `json:"data,omitempty"`
-	Name          string                   `json:"name"`
+	Name          Cfgmap_file_name         `json:"name"`
 	DataVerbatim  *string                  `json:"data-verbatim,omitempty"`
 	FileMode      *Ava_file_mode           `json:"file-mode,omitempty"`
 	FileOwnership *Ava_uid_gid             `json:"file-ownership,omitempty"`
@@ -1976,7 +1978,7 @@ type AppSvcsVolumesCfgMapItemsCfg struct {
 
 type AppSvcsVolumesCfgMapItemsState struct {
 	Data          *Ava_variable_expression `json:"data,omitempty"`
-	Name          string                   `json:"name"`
+	Name          Cfgmap_file_name         `json:"name"`
 	DataVerbatim  *string                  `json:"data-verbatim,omitempty"`
 	FileMode      *Ava_file_mode           `json:"file-mode,omitempty"`
 	FileOwnership *Ava_uid_gid             `json:"file-ownership,omitempty"`
@@ -2176,6 +2178,46 @@ type ApproleTokenSpiffeX509State struct {
 	FullAuthorityKeyIdentifier *bool   `json:"full-authority-key-identifier,omitempty"`
 }
 
+type AreaCfg struct {
+	Name            Ava_name                                      `json:"name"`
+	DescriptiveName *string                                       `json:"descriptive-name,omitempty"`
+	Description     *string                                       `json:"description,omitempty"`
+	ParentArea      *string                                       `json:"parent-area,omitempty"`
+	Labels          map[Ava_configured_label_name]Ava_label_value `json:"labels,omitempty"`
+	Location        *AreaLocationCfg                              `json:"location,omitempty"`
+}
+
+type AreaLocationCfg struct {
+	Latitude    *float64 `json:"latitude,omitempty"`
+	Longitude   *float64 `json:"longitude,omitempty"`
+	Description *string  `json:"description,omitempty"`
+}
+
+type AreaLocationState struct {
+	Latitude    *float64 `json:"latitude,omitempty"`
+	Longitude   *float64 `json:"longitude,omitempty"`
+	Description *string  `json:"description,omitempty"`
+}
+
+type AreaState struct {
+	Name            Ava_name                                      `json:"name"`
+	DescriptiveName *string                                       `json:"descriptive-name,omitempty"`
+	Description     *string                                       `json:"description,omitempty"`
+	ParentArea      *string                                       `json:"parent-area,omitempty"`
+	Labels          map[Ava_configured_label_name]Ava_label_value `json:"labels,omitempty"`
+	Location        *AreaLocationState                            `json:"location,omitempty"`
+	Areas           []string                                      `json:"areas,omitempty"`
+	Sites           []string                                      `json:"sites,omitempty"`
+}
+
+type AssignedAreaCfg struct {
+	Name string `json:"name"`
+}
+
+type AssignedAreaState struct {
+	Name string `json:"name"`
+}
+
 type AssignedSiteAppUpgradeWindowsState struct {
 	DaysOfWeek Ava_days_of_week `json:"days-of-week"`
 	StartTime  Ava_time_of_day  `json:"start-time"`
@@ -2288,6 +2330,8 @@ type AssignedSiteState struct {
 	Name                       Ava_name                                      `json:"name"`
 	DescriptiveName            *string                                       `json:"descriptive-name,omitempty"`
 	Type                       *Sys_site_type                                `json:"type,omitempty"`
+	Area                       *string                                       `json:"area,omitempty"`
+	AreaPath                   []string                                      `json:"area-path,omitempty"`
 	Location                   *AssignedSiteLocationState                    `json:"location,omitempty"`
 	WhenDisconnected           *Sys_when_disconnected_behavior               `json:"when-disconnected,omitempty"`
 	ConnectionState            *AssignedSiteConnectionStateState             `json:"connection-state,omitempty"`
@@ -2599,6 +2643,15 @@ type ClusterState struct {
 	SiteName                     *Ava_name                                 `json:"site-name,omitempty"`
 	Verss                        map[string]uint64                         `json:"versions,omitempty"`
 	IngressIpv4AddressAllocation *ClusterIngressIpv4AddressAllocationState `json:"ingress-ipv4-address-allocation,omitempty"`
+}
+
+type DatakeyState struct {
+	Tnt               Ava_name            `json:"tenant"`
+	Vers              *uint32             `json:"version,omitempty"`
+	RewrappedVers     *uint32             `json:"rewrapped-version,omitempty"`
+	MinDecryptionVers *uint32             `json:"min-decryption-version,omitempty"`
+	OldestVers        *uint32             `json:"oldest-version,omitempty"`
+	CreationTime      *Yang_date_and_time `json:"creation-time,omitempty"`
 }
 
 type DnsCfg struct {
@@ -4485,6 +4538,7 @@ type SiteCfg struct {
 	Name                          Ava_name                                      `json:"name"`
 	DescriptiveName               *string                                       `json:"descriptive-name,omitempty"`
 	Type                          *Sys_site_type                                `json:"type,omitempty"`
+	Area                          *string                                       `json:"area,omitempty"`
 	Location                      *SiteLocationCfg                              `json:"location,omitempty"`
 	Description                   *string                                       `json:"description,omitempty"`
 	Labels                        map[Ava_configured_label_name]Ava_label_value `json:"labels,omitempty"`
@@ -4502,6 +4556,7 @@ type SiteCfg struct {
 	Cluster                       *SiteClusterCfg                               `json:"cluster,omitempty"`
 	SystemResourceProfile         *string                                       `json:"system-resource-profile,omitempty"`
 	IngressAllocationMethod       *string                                       `json:"ingress-allocation-method,omitempty"`
+	Mdns                          *SiteMdnsCfg                                  `json:"mdns,omitempty"`
 	IngressDhcpClientFqdnOption   *SiteIngressDhcpClientFqdnOptionCfg           `json:"ingress-dhcp-client-fqdn-option,omitempty"`
 	IngressIpv4AddressRanges      []SiteIngressIpv4AddressRangesCfg             `json:"ingress-ipv4-address-ranges,omitempty"`
 	IngressDhcpClientIdSitePrefix *Ava_name                                     `json:"ingress-dhcp-client-id-site-prefix,omitempty"`
@@ -4748,6 +4803,40 @@ type SiteLocationState struct {
 	Description *string  `json:"description,omitempty"`
 }
 
+type SiteMdnsCfg struct {
+	Publish *SiteMdnsPublishCfg `json:"publish,omitempty"`
+	Lookup  *SiteMdnsLookupCfg  `json:"lookup,omitempty"`
+}
+
+type SiteMdnsLookupCfg struct {
+	Enabled *bool             `json:"enabled,omitempty"`
+	Domain  *Inet_domain_name `json:"domain,omitempty"`
+}
+
+type SiteMdnsLookupState struct {
+	Enabled *bool             `json:"enabled,omitempty"`
+	Domain  *Inet_domain_name `json:"domain,omitempty"`
+}
+
+type SiteMdnsPublishCfg struct {
+	Enabled    *bool   `json:"enabled,omitempty"`
+	Hostname   *bool   `json:"hostname,omitempty"`
+	Apps       *bool   `json:"applications,omitempty"`
+	IncludeTnt *string `json:"include-tenant,omitempty"`
+}
+
+type SiteMdnsPublishState struct {
+	Enabled    *bool   `json:"enabled,omitempty"`
+	Hostname   *bool   `json:"hostname,omitempty"`
+	Apps       *bool   `json:"applications,omitempty"`
+	IncludeTnt *string `json:"include-tenant,omitempty"`
+}
+
+type SiteMdnsState struct {
+	Publish *SiteMdnsPublishState `json:"publish,omitempty"`
+	Lookup  *SiteMdnsLookupState  `json:"lookup,omitempty"`
+}
+
 type SiteMetadataCfg struct {
 	Metadata map[Ava_metadata_name]Ava_metadata_value `json:"metadata,omitempty"`
 }
@@ -4930,6 +5019,8 @@ type SiteState struct {
 	Name                          Ava_name                                      `json:"name"`
 	DescriptiveName               *string                                       `json:"descriptive-name,omitempty"`
 	Type                          *Sys_site_type                                `json:"type,omitempty"`
+	Area                          *string                                       `json:"area,omitempty"`
+	AreaPath                      []string                                      `json:"area-path,omitempty"`
 	Location                      *SiteLocationState                            `json:"location,omitempty"`
 	Description                   *string                                       `json:"description,omitempty"`
 	CreationTime                  *Yang_date_and_time                           `json:"creation-time,omitempty"`
@@ -4951,6 +5042,7 @@ type SiteState struct {
 	Cluster                       *SiteClusterState                             `json:"cluster,omitempty"`
 	SystemResourceProfile         *string                                       `json:"system-resource-profile,omitempty"`
 	IngressAllocationMethod       *string                                       `json:"ingress-allocation-method,omitempty"`
+	Mdns                          *SiteMdnsState                                `json:"mdns,omitempty"`
 	IngressDhcpClientFqdnOption   *SiteIngressDhcpClientFqdnOptionState         `json:"ingress-dhcp-client-fqdn-option,omitempty"`
 	IngressIpv4AddressRanges      []SiteIngressIpv4AddressRangesState           `json:"ingress-ipv4-address-ranges,omitempty"`
 	IngressDhcpClientIdSitePrefix *Ava_name                                     `json:"ingress-dhcp-client-id-site-prefix,omitempty"`
@@ -4982,6 +5074,7 @@ type SiteSummaryState struct {
 	Name                          Ava_name                         `json:"name"`
 	Type                          *Sys_site_type                   `json:"type,omitempty"`
 	DescriptiveName               *string                          `json:"descriptive-name,omitempty"`
+	AreaPath                      []string                         `json:"area-path,omitempty"`
 	Quarantined                   *bool                            `json:"quarantined,omitempty"`
 	LocallyModified               *bool                            `json:"locally-modified,omitempty"`
 	Hosts                         *Yang_gauge32                    `json:"hosts,omitempty"`
@@ -5882,6 +5975,7 @@ type SystemSettingsSiteDefaultsCfg struct {
 	IngressAllocationMethod     *string                                                   `json:"ingress-allocation-method,omitempty"`
 	IngressDhcpClientFqdnOption *SystemSettingsSiteDefaultsIngressDhcpClientFqdnOptionCfg `json:"ingress-dhcp-client-fqdn-option,omitempty"`
 	ParentClusterAddress        *SystemSettingsSiteDefaultsParentClusterAddressCfg        `json:"parent-cluster-address,omitempty"`
+	Mdns                        *SystemSettingsSiteDefaultsMdnsCfg                        `json:"mdns,omitempty"`
 }
 
 type SystemSettingsSiteDefaultsIngressDhcpClientFqdnOptionCfg struct {
@@ -5892,6 +5986,40 @@ type SystemSettingsSiteDefaultsIngressDhcpClientFqdnOptionCfg struct {
 type SystemSettingsSiteDefaultsIngressDhcpClientFqdnOptionState struct {
 	Enabled        *bool `json:"enabled,omitempty"`
 	LegacyEncoding *bool `json:"legacy-encoding,omitempty"`
+}
+
+type SystemSettingsSiteDefaultsMdnsCfg struct {
+	Publish *SystemSettingsSiteDefaultsMdnsPublishCfg `json:"publish,omitempty"`
+	Lookup  *SystemSettingsSiteDefaultsMdnsLookupCfg  `json:"lookup,omitempty"`
+}
+
+type SystemSettingsSiteDefaultsMdnsLookupCfg struct {
+	Enabled *bool             `json:"enabled,omitempty"`
+	Domain  *Inet_domain_name `json:"domain,omitempty"`
+}
+
+type SystemSettingsSiteDefaultsMdnsLookupState struct {
+	Enabled *bool             `json:"enabled,omitempty"`
+	Domain  *Inet_domain_name `json:"domain,omitempty"`
+}
+
+type SystemSettingsSiteDefaultsMdnsPublishCfg struct {
+	Enabled    *bool   `json:"enabled,omitempty"`
+	Hostname   *bool   `json:"hostname,omitempty"`
+	Apps       *bool   `json:"applications,omitempty"`
+	IncludeTnt *string `json:"include-tenant,omitempty"`
+}
+
+type SystemSettingsSiteDefaultsMdnsPublishState struct {
+	Enabled    *bool   `json:"enabled,omitempty"`
+	Hostname   *bool   `json:"hostname,omitempty"`
+	Apps       *bool   `json:"applications,omitempty"`
+	IncludeTnt *string `json:"include-tenant,omitempty"`
+}
+
+type SystemSettingsSiteDefaultsMdnsState struct {
+	Publish *SystemSettingsSiteDefaultsMdnsPublishState `json:"publish,omitempty"`
+	Lookup  *SystemSettingsSiteDefaultsMdnsLookupState  `json:"lookup,omitempty"`
 }
 
 type SystemSettingsSiteDefaultsOsUpgradeWindowsCfg struct {
@@ -5932,6 +6060,7 @@ type SystemSettingsSiteDefaultsState struct {
 	IngressAllocationMethod     *string                                                     `json:"ingress-allocation-method,omitempty"`
 	IngressDhcpClientFqdnOption *SystemSettingsSiteDefaultsIngressDhcpClientFqdnOptionState `json:"ingress-dhcp-client-fqdn-option,omitempty"`
 	ParentClusterAddress        *SystemSettingsSiteDefaultsParentClusterAddressState        `json:"parent-cluster-address,omitempty"`
+	Mdns                        *SystemSettingsSiteDefaultsMdnsState                        `json:"mdns,omitempty"`
 }
 
 type SystemSettingsSiteDefaultsSupdUpgradeWindowsCfg struct {
@@ -6922,6 +7051,7 @@ type UnclaimedState struct {
 	PeerIp       *Inet_ip_address        `json:"peer-ip,omitempty"`
 	ForwardedFor []Inet_host             `json:"forwarded-for,omitempty"`
 	SupdVers     *Ava_version            `json:"supd-version,omitempty"`
+	Area         *Ava_name               `json:"area,omitempty"`
 	Platform     *UnclaimedPlatformState `json:"platform,omitempty"`
 	Smbios       *UnclaimedSmbiosState   `json:"smbios,omitempty"`
 }
@@ -6943,16 +7073,32 @@ type UpdateSettingsCheckState struct {
 	Randomize *bool         `json:"randomize,omitempty"`
 }
 
+type UpdateSettingsImgsAdditionalCfg struct {
+	LocalRepo Rg_repository_string  `json:"local-repository"`
+	Repo      *Rg_repository_string `json:"repository,omitempty"`
+	Tag       *Rg_tag               `json:"tag,omitempty"`
+	Keep      *uint8                `json:"keep,omitempty"`
+}
+
+type UpdateSettingsImgsAdditionalState struct {
+	LocalRepo Rg_repository_string  `json:"local-repository"`
+	Repo      *Rg_repository_string `json:"repository,omitempty"`
+	Tag       *Rg_tag               `json:"tag,omitempty"`
+	Keep      *uint8                `json:"keep,omitempty"`
+}
+
 type UpdateSettingsImgsCfg struct {
-	Supd   *UpdateSettingsImgsSupdCfg   `json:"supd,omitempty"`
-	Supctl *UpdateSettingsImgsSupctlCfg `json:"supctl,omitempty"`
-	Ui     *UpdateSettingsImgsUiCfg     `json:"ui,omitempty"`
+	Supd       *UpdateSettingsImgsSupdCfg        `json:"supd,omitempty"`
+	Supctl     *UpdateSettingsImgsSupctlCfg      `json:"supctl,omitempty"`
+	Ui         *UpdateSettingsImgsUiCfg          `json:"ui,omitempty"`
+	Additional []UpdateSettingsImgsAdditionalCfg `json:"additional,omitempty"`
 }
 
 type UpdateSettingsImgsState struct {
-	Supd   *UpdateSettingsImgsSupdState   `json:"supd,omitempty"`
-	Supctl *UpdateSettingsImgsSupctlState `json:"supctl,omitempty"`
-	Ui     *UpdateSettingsImgsUiState     `json:"ui,omitempty"`
+	Supd       *UpdateSettingsImgsSupdState        `json:"supd,omitempty"`
+	Supctl     *UpdateSettingsImgsSupctlState      `json:"supctl,omitempty"`
+	Ui         *UpdateSettingsImgsUiState          `json:"ui,omitempty"`
+	Additional []UpdateSettingsImgsAdditionalState `json:"additional,omitempty"`
 }
 
 type UpdateSettingsImgsSupctlCfg struct {
@@ -8001,6 +8147,7 @@ type HostInDistressEvent struct {
 }
 
 type InvalidAutoCertCfgurationData struct {
+	VaultName  *Ava_name `json:"vault-name,omitempty"`
 	SecretName *Ava_name `json:"secret-name,omitempty"`
 	CaName     *Ava_name `json:"ca-name,omitempty"`
 }
@@ -8531,7 +8678,7 @@ type OpenConsumer struct {
 	MatchString            []string                      `json:"match-string,omitempty"`
 	MatchRe                []Ava_regexp                  `json:"match-re,omitempty"`
 	TopicTag               *string                       `json:"topic-tag,omitempty"`
-	PositionTimestamp      *string                       `json:"position-timestamp,omitempty"`
+	PositionTimestamp      *UnionString                  `json:"position-timestamp,omitempty"`
 	PositionSince          *Ava_duration                 `json:"position-since,omitempty"`
 	Op                     *string                       `json:"op,omitempty"`
 	Topic                  *Ava_topic_name               `json:"topic,omitempty"`
@@ -8572,7 +8719,7 @@ type OpenInfraConsumer struct {
 	MatchString            []string                      `json:"match-string,omitempty"`
 	MatchRe                []Ava_regexp                  `json:"match-re,omitempty"`
 	TopicTag               *string                       `json:"topic-tag,omitempty"`
-	PositionTimestamp      *string                       `json:"position-timestamp,omitempty"`
+	PositionTimestamp      *UnionString                  `json:"position-timestamp,omitempty"`
 	PositionSince          *Ava_duration                 `json:"position-since,omitempty"`
 	Op                     *string                       `json:"op,omitempty"`
 	Infra                  *Ava_topic_name               `json:"infra,omitempty"`
@@ -8989,7 +9136,9 @@ type HostMetricsDiskIo struct {
 
 type HostMetricsGpus struct {
 	Id                         *string       `json:"id,omitempty"`
+	ParentGpu                  *string       `json:"parent-gpu,omitempty"`
 	Utilization                *uint8        `json:"utilization,omitempty"`
+	Activity                   *uint8        `json:"activity,omitempty"`
 	MemoryBandwidthUtilization *uint8        `json:"memory-bandwidth-utilization,omitempty"`
 	MemoryTotal                *uint64       `json:"memory-total,omitempty"`
 	MemoryUsed                 *Yang_gauge64 `json:"memory-used,omitempty"`
